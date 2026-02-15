@@ -1,0 +1,39 @@
+{
+  "simulation": {
+    "start_time": "auto",
+    "duration_hours": 24,
+    "coarse_step_seconds": 60,
+    "fine_step_seconds": 1,
+    "min_elevation_degrees": 15,
+    "max_incidence_angle_degrees": 60
+  },
+  "targets": [
+    {
+      "name": "Paris",
+      "latitude": 48.8566,
+      "longitude": 2.3522,
+      "altitude_m": 35
+    },
+    {
+      "name": "New York",
+      "latitude": 40.7128,
+      "longitude": -74.0060,
+      "altitude_m": 10
+    }
+  ],
+  "satellites": {
+    "source": "celestrak",
+    "url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle",
+    "cache_hours": 24,
+    "filter": ["ISS (ZARYA)"]
+  },
+  "output": {
+    "format": "json",
+    "file": "results.json",
+    "console": true
+  },
+  "data": {
+    "ephemeris": "de421.bsp",
+    "data_dir": "./data"
+  }
+}

@@ -1,0 +1,33 @@
+# Stollar - Satellite Mirror Reflection Simulator
+# Docker container for reproducible simulations
+
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements first for better caching
+COPY requirements.txt .
+
+# Install Python dependencies
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy source code
+COPY src/ ./src/
+COPY config.json .
+
+# Create data directory for ephemeris and TLE cache
+RUN mkdir -p /app/data
+
+# Set environment variables
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/app
+
+# Default command
+ENTRYPOINT ["python", "-m", "src.main"]
+CMD ["--config", "config.json"]

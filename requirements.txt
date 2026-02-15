@@ -1,0 +1,21 @@
+# Stollar - Satellite Mirror Reflection Simulator
+# Core dependencies
+
+# Astronomy & Orbital Mechanics
+skyfield>=1.46
+sgp4>=2.23
+
+# Numerical Computing
+numpy>=1.24.0
+
+# Date/Time handling
+python-dateutil>=2.8.2
+
+# Configuration
+pyyaml>=6.0
+
+# HTTP requests for TLE download
+requests>=2.31.0
+
+# CLI formatting
+rich>=13.7.0
